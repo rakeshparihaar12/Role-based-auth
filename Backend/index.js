@@ -9,7 +9,10 @@ const AuthRouter = require('./routes/AuthRouter')
 connectDB();
 
 app.use(express.json())
-app.use(cors());
+app.use(cors({
+  origin: "https://rolebasedauthinmern.vercel.app",
+  credentials: true
+}));
 
 app.use('/auth',AuthRouter)
 
